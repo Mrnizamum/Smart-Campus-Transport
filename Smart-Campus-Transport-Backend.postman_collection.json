@@ -1,0 +1,136 @@
+{
+  "info": {
+    "name": "Smart Campus Transport Intelligence System Backend",
+    "description": "Complete Postman collection for Student, Driver, Admin, and Transport Officer APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/v1" },
+    { "key": "firebaseToken", "value": "TEST_TOKEN:student_user_01" },
+    { "key": "driverToken", "value": "TEST_TOKEN:driver_user_01" },
+    { "key": "adminToken", "value": "TEST_TOKEN:admin_user_01" },
+    { "key": "tripId", "value": "TRIP_MORN_101" },
+    { "key": "studentId", "value": "STU001" },
+    { "key": "driverId", "value": "DRV001" },
+    { "key": "busId", "value": "BUS_101" },
+    { "key": "routeId", "value": "ROUTE_NORTH_01" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/../health", "host": ["{{baseUrl}}"], "path": ["..", "health"] }
+      }
+    },
+    {
+      "name": "Auth - Verify Token",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{firebaseToken}}" }],
+        "url": { "raw": "{{baseUrl}}/auth/verify", "host": ["{{baseUrl}}"], "path": ["auth", "verify"] }
+      }
+    },
+    {
+      "name": "Student - Get Me",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{firebaseToken}}" }],
+        "url": { "raw": "{{baseUrl}}/students/me", "host": ["{{baseUrl}}"], "path": ["students", "me"] }
+      }
+    },
+    {
+      "name": "Student - Get Transport Info",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{firebaseToken}}" }],
+        "url": { "raw": "{{baseUrl}}/students/me/transport", "host": ["{{baseUrl}}"], "path": ["students", "me", "transport"] }
+      }
+    },
+    {
+      "name": "QR - Get Current Rotating Token",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{firebaseToken}}" }],
+        "url": { "raw": "{{baseUrl}}/qr/current", "host": ["{{baseUrl}}"], "path": ["qr", "current"] }
+      }
+    },
+    {
+      "name": "Driver - Get Active Trip",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{driverToken}}" }],
+        "url": { "raw": "{{baseUrl}}/drivers/me/trips", "host": ["{{baseUrl}}"], "path": ["drivers", "me", "trips"] }
+      }
+    },
+    {
+      "name": "Trip - Update Live Location",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{driverToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"latitude\": 13.0827,\n  \"longitude\": 80.2707,\n  \"accuracy\": 5\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/trips/{{tripId}}/location", "host": ["{{baseUrl}}"], "path": ["trips", "{{tripId}}", "location"] }
+      }
+    },
+    {
+      "name": "Attendance - Scan Student QR",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{driverToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tripId\": \"{{tripId}}\",\n  \"qrPayload\": \"PASTE_QR_BASE64_HERE\",\n  \"scanLocation\": {\n    \"latitude\": 13.0827,\n    \"longitude\": 80.2707\n  }\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/attendance/scan", "host": ["{{baseUrl}}"], "path": ["attendance", "scan"] }
+      }
+    },
+    {
+      "name": "Wait Request - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{firebaseToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tripId\": \"{{tripId}}\",\n  \"boardingPointId\": \"BP001\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/wait-requests", "host": ["{{baseUrl}}"], "path": ["wait-requests"] }
+      }
+    },
+    {
+      "name": "Breakdown - Report",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{driverToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tripId\": \"{{tripId}}\",\n  \"busId\": \"{{busId}}\",\n  \"location\": {\n    \"latitude\": 13.0827,\n    \"longitude\": 80.2707\n  },\n  \"description\": \"Engine temperature high near Central Station\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/breakdowns", "host": ["{{baseUrl}}"], "path": ["breakdowns"] }
+      }
+    },
+    {
+      "name": "Admin - Dashboard Overview",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+        "url": { "raw": "{{baseUrl}}/admin/overview", "host": ["{{baseUrl}}"], "path": ["admin", "overview"] }
+      }
+    }
+  ]
+}
